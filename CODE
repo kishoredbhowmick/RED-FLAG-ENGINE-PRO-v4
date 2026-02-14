@@ -1,0 +1,72 @@
+import math
+
+def analyze_stock():
+    print("\n🔥 RED FLAG ENGINE PRO v4 🔥\n")
+
+    name = input("Stock Name: ")
+    buy_price = float(input("Buy Price: "))
+    current_price = float(input("Current Price: "))
+    months = float(input("Holding Period (months): "))
+
+    # Calculations
+    total_return = ((current_price - buy_price) / buy_price) * 100
+
+    if months > 0:
+        annual_return = ((current_price / buy_price) ** (12 / months) - 1) * 100
+    else:
+        annual_return = 0
+
+    print("\n📊 PERFORMANCE")
+    print(f"Stock: {name}")
+    print(f"Total Return: {round(total_return,2)}%")
+    print(f"Annual Return: {round(annual_return,2)}%")
+
+    print("\n🧠 DECISION ENGINE")
+
+    confidence = 50  # Base score
+
+    # Decision Logic
+    if total_return <= -20:
+        decision = "🚨 CUT LOSS"
+        reason = "Heavy loss detected. Capital protection needed."
+        confidence -= 30
+    elif total_return < 0 and months > 6:
+        decision = "🔴 SELL"
+        reason = "Stock underperforming for long period."
+        confidence -= 20
+    elif annual_return < 8 and months > 12:
+        decision = "🟡 HOLD (Weak)"
+        reason = "Low growth. Consider better opportunities."
+        confidence -= 10
+    elif annual_return >= 15 and total_return > 0:
+        decision = "🟢 BUY MORE"
+        reason = "Strong growth momentum detected."
+        confidence += 30
+    elif total_return > 0:
+        decision = "🟡 HOLD"
+        reason = "Positive return. Monitor performance."
+        confidence += 10
+    else:
+        decision = "❌ AVOID"
+        reason = "Unstable pattern."
+        confidence -= 15
+
+    # Adjust confidence boundaries
+    confidence = max(0, min(100, confidence))
+
+    print(f"\nRecommendation: {decision}")
+    print(f"Reason: {reason}")
+    print(f"\n🔥 Confidence Score: {confidence}/100")
+
+    if confidence >= 80:
+        print("Signal Strength: VERY STRONG 💪")
+    elif confidence >= 60:
+        print("Signal Strength: MODERATE 👍")
+    elif confidence >= 40:
+        print("Signal Strength: WEAK ⚠️")
+    else:
+        print("Signal Strength: HIGH RISK 🚨")
+
+    print("\n✅ Analysis Complete.\n")
+
+analyze_stock()
